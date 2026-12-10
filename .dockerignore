@@ -1,0 +1,10 @@
+node_modules
+.next*
+.git
+.superpowers
+artifacts
+cypress/screenshots
+cypress/videos
+.env*
+*.tsbuildinfo
+npm-debug.log*

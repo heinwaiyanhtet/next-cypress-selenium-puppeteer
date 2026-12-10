@@ -1,13 +1,23 @@
 {
-  "name": "next-cypress",
+  "name": "next-cypress-selenium-puppeteer",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "NEXT_DIST_DIR=.next-dev next dev --hostname 127.0.0.1 -p 3100",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --hostname 127.0.0.1 -p 3100",
     "lint": "next lint",
-    "cypress:open": "cypress open"
+    "cypress:open": "cypress open",
+    "test": "npm run test:unit && npm run test:cleanup && npm run test:e2e",
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "test:puppeteer": "node tests/e2e/puppeteer.mjs",
+    "test:selenium": "node tests/e2e/selenium.mjs",
+    "test:browsers": "node tests/e2e/run.mjs",
+    "test:e2e": "start-server-and-test 'NEXT_DIST_DIR=.next-test next dev --hostname 127.0.0.1 --port 3101' http-get://127.0.0.1:3101 test:browsers",
+    "test:cypress": "start-server-and-test 'NEXT_DIST_DIR=.next-test next dev --hostname 127.0.0.1 --port 3101' http-get://127.0.0.1:3101 'cypress run --browser electron'",
+    "test:xvfb": "HEADLESS=false xvfb-run -a -s '-screen 0 1440x1000x24' npm run test:e2e",
+    "typecheck": "tsc --noEmit",
+    "test:cleanup": "node --test tests/e2e/cleanup.test.mjs"
   },
   "dependencies": {
     "next": "14.0.4",
@@ -23,8 +33,15 @@
     "eslint": "^8",
     "eslint-config-next": "14.0.4",
     "postcss": "^8",
+    "puppeteer": "26.0.0",
+    "selenium-webdriver": "4.35.0",
+    "start-server-and-test": "3.0.13",
     "tailwindcss": "^3.3.0",
+    "tsx": "4.23.15",
     "typescript": "^5",
     "webpack": "^5.90.3"
+  },
+  "engines": {
+    "node": "^22.12.0 || >=24"
   }
 }
