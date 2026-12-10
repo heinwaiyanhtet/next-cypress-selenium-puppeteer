@@ -8,9 +8,14 @@
 
 # testing
 /coverage
+/artifacts/
+/cypress/screenshots/
+/cypress/videos/
 
 # next.js
 /.next/
+/.next-dev/
+/.next-test/
 /out/
 
 # production
